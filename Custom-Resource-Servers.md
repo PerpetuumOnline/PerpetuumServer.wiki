@@ -51,7 +51,7 @@ This **required** array contains all the files; the key (e.g. `myFile` in the ab
 * `client` - Client type; deprecated.
 * `path` - The path of the file to download from. This can be either absolute or relative; for relative paths, they will be appended to the endpoint URL (e.g. in the above example, `http://my.server.url/otherFile.dat`)
 * `compression` - If `0`, the resourced is stored and downloaded uncompressed. If `1`, the resource is compressed with the [DEFLATE](https://en.wikipedia.org/wiki/DEFLATE) algorithm (i.e. Zlib), with a four byte integer value of the original size prepended, so `[4 byte uncompressed size][N bytes of compressed data]`.
-* `size` - The size of the file to be downloaded in bytes.
+* `size` - The size of the file to be downloaded in bytes. This is only used for updating the progress bar proportionally.
 * `hash` - **Optional**. A 32-bit CRC hash of the file; only used if the client wants to do a hash-check during update.
 
 ### rootURLs
