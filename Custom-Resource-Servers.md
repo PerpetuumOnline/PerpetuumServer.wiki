@@ -45,14 +45,14 @@ The endpoint should return a GenXY string something like this, according to the 
 ]
 ```
 ### resources
-This **required** array contains all the files; the key (e.g. `myFile` in the above example) is what the client will treat as the (internal) filename
+This **required** array contains all the files; the key (e.g. `myFile` in the above example) is what the client will treat as the (internal) filename. All fields are required unless noted.
 * `version` - Standard integer value that indicates the revision of the file.
 * `language` - The integer ID of the language the client (for the language list see [here](https://github.com/PerpetuumOnline/PerpetuumServer/blob/master/src/Perpetuum/CustomDictionary.cs#L18-L36)); your endpoint should return localized versions of a resource if they're available, or English (0) if not.
 * `client` - Client type; deprecated.
 * `path` - The path of the file to download from. This can be either absolute or relative; for relative paths, they will be appended to the endpoint URL (e.g. in the above example, `http://my.server.url/otherFile.dat`)
 * `compression` - If `0`, the resourced is stored and downloaded uncompressed. If `1`, the resource is compressed with the [DEFLATE](https://en.wikipedia.org/wiki/DEFLATE) algorithm (i.e. Zlib), with a four byte integer value of the original size prepended, so `[4 byte uncompressed size][N bytes of compressed data]`.
 * `size` - The size of the file to be downloaded in bytes.
-* `hash` - A 32-bit CRC hash of the file; only used if the client wants to do a hash-check during update.
+* `hash` - **Optional**. A 32-bit CRC hash of the file; only used if the client wants to do a hash-check during update.
 
 ### rootURLs
 This **optional** array contains additional servers to download from, for load-balancing options; if present, the client randomly uses one of these URLs as the root instead of the endpoint. Note that this means that if you use mirrors, but your file list server is also your file server, you must specify the endpoint in this list as well.
