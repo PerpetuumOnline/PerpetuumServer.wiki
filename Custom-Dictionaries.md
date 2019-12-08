@@ -6,7 +6,9 @@ To add a new dictionary, open a folder called "customDictionary" in your game ro
 
 ```
 {
-  "my_new_item": "This is my new item"
+  "my_new_item": "This is my new item",
+  "another_item": "This is a different item"
+  [...]
 }
 ```
 
