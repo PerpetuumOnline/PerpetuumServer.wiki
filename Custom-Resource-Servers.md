@@ -1,5 +1,7 @@
 # Setting up a resource server
 
+Setting up a resource server for your game server allows you to override any client data available in the stock game: icons, textures, 3D, sounds, text, font, pretty much anything.
+
 A resource server consists of two parts: the actual file server, which is a standard HTTP server (Apache, nginx, anything works) and a file list provider endpoint
 
 ## Setting up a file list provider endpoint
