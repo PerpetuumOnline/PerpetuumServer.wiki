@@ -48,7 +48,7 @@ The endpoint should return a GenXY string something like this, according to the 
 ```
 ### resources
 This **required** array contains all the files; the key (e.g. `myFile` in the above example) is what the client will treat as the (internal) filename. All fields are required unless noted.
-* `version` - Standard integer value that indicates the revision of the file.
+* `version` - Standard integer value that indicates the revision of the file; if a client has an instance of this resource with a lower version number, it will download the new one and replace the local one.
 * `language` - The integer ID of the language the client (for the language list see [here](https://github.com/PerpetuumOnline/PerpetuumServer/blob/master/src/Perpetuum/CustomDictionary.cs#L18-L36)); your endpoint should return localized versions of a resource if they're available, or English (0) if not.
 * `client` - Client type; deprecated.
 * `path` - The path of the file to download from. This can be either absolute or relative; for relative paths, they will be appended to the endpoint URL (e.g. in the above example, `http://my.server.url/otherFile.jpg`)
